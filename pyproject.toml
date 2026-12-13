@@ -3,8 +3,8 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ctxpack"
-version = "0.1.0"
+name = "ctxpack-yunushc"
+version = "0.1.1"
 description = "A local-first codebase context packager for AI coding workflows."
 readme = "README.md"
 requires-python = ">=3.11"

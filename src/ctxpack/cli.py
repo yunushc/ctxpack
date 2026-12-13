@@ -504,7 +504,7 @@ def init(
 @app.command()
 def version():
     """Show ctxpack version."""
-    console.print("ctxpack 0.1.0")
+    console.print("ctxpack 0.1.1")
 
 
 if __name__ == "__main__":

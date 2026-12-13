@@ -6,6 +6,11 @@ The project is under active development. This changelog starts with the initial 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-13
+
+- Prepare the PyPI distribution under the ctxpack-yunushc package name.
+- Keep the installed Python import and CLI command named ctxpack.
+
 ## [0.1.0] - 2026-12-13
 
 - Context scanning and sensitive-file exclusions.
