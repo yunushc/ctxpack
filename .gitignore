@@ -26,3 +26,11 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+*.bak
+*.backup
+*.compat-backup
+*.explain-backup
+*.reason-backup
+*.config-backup
+*.pre-lint-backup
+benchmark*.json

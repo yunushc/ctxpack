@@ -14,7 +14,8 @@ dependencies = [
     "typer>=0.15",
     "rich>=13.9",
     "pathspec>=0.12",
-    "textual>=1.0"
+    "textual>=1.0",
+    "pyperclip>=1.9"
 ]
 
 [project.optional-dependencies]
