@@ -34,3 +34,6 @@ Thumbs.db
 *.config-backup
 *.pre-lint-backup
 benchmark*.json
+
+# Build artifacts
+dist/
