@@ -4,7 +4,9 @@ Notable changes to ctxpack are documented here.
 
 The project is under active development. This changelog starts with the initial development milestones.
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-13
 
 - Context scanning and sensitive-file exclusions.
 - Python AST dependency analysis.
