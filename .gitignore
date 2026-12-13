@@ -37,3 +37,7 @@ benchmark*.json
 
 # Build artifacts
 dist/
+
+# Additional local environments and build artifacts
+.venv*/
+build/
