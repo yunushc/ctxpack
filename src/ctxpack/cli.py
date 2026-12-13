@@ -147,7 +147,7 @@ def scan(path: Path = SCAN_PATH_ARGUMENT):
 
 @app.command()
 def graph(path: Path = GRAPH_PATH_ARGUMENT):
-    """Analyze Python imports and show categorized dependencies."""
+    """Analyze local dependencies across supported source languages."""
     try:
         result = build_dependency_graph(path)
     except (ValueError, OSError) as error:
@@ -185,7 +185,7 @@ def graph(path: Path = GRAPH_PATH_ARGUMENT):
     )
 
     console.print("\n[bold]Analysis Summary[/bold]")
-    console.print(f"Python files: {len(result.files)}")
+    console.print(f"Source files: {len(result.files)}")
     console.print(f"Local dependencies: {len(result.edges)}")
     console.print(f"Standard library imports: {len(result.standard_library_imports)}")
     console.print(f"External package imports: {len(result.external_imports)}")
@@ -504,7 +504,8 @@ def init(
 @app.command()
 def version():
     """Show ctxpack version."""
-    console.print("ctxpack 0.1.1")
+    from ctxpack.version import __version__
+    console.print(f"ctxpack {__version__}")
 
 
 if __name__ == "__main__":

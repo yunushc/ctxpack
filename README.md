@@ -1,122 +1,63 @@
 # ctxpack
 
-**Local-first context packaging and token optimization for AI-assisted software development.**
+**Local-first codebase context packaging and token-budget selection for AI-assisted software development.**
 
-ctxpack analyzes a codebase and creates a focused context package for AI coding assistants. It combines task relevance, Python dependency relationships, Git activity, and token-budget selection.
+ctxpack scans a project, analyzes supported source-language dependencies, ranks files for a coding task, and builds a portable Markdown or XML context package. It runs locally and does not upload project source to a remote service.
 
-## Features
+## What's new in 2.0.0
 
-- Project scanning with ignore rules and sensitive-file exclusions.
-- Python dependency analysis using the AST without executing project code.
-- Git history metadata analysis.
-- Task-based file relevance scoring.
-- Token-budget-aware file selection.
-- Safe and aggressive selection modes.
-- Markdown and XML output.
-- Clipboard integration.
-- TOML configuration.
-- Benchmark reports in JSON and Markdown.
-- CLI interface.
-
-## Requirements
-
-- Python 3.11 or newer
-- Git (recommended for Git history analysis)
+- Central language registry shared by scanning and relevance scoring.
+- Source scanning and source-file ranking for Python, Dart, JavaScript, TypeScript, Java, and C#.
+- Best-effort local dependency edges for Python, Dart, JavaScript/TypeScript, Java, and C#.
+- Expanded generated/build directory exclusions for Flutter, .NET, Java, and web projects.
+- Improved task-term matching and file-type scoring.
+- Retains Markdown/XML output, token budgeting, safe/aggressive modes, Git metadata, TOML configuration, and benchmark reports.
 
 ## Installation
 
-Clone the repository:
+```bash
+python -m pip install ctxpack-yunushc
+```
+
+Or install from source:
 
 ```bash
 git clone https://github.com/yunushc/ctxpack.git
 cd ctxpack
-```
-
-Create and activate a virtual environment.
-
-Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Linux/macOS:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-Install ctxpack:
-
-```bash
-python -m pip install -e .
-```
-
-For development:
-
-```bash
 python -m pip install -e ".[dev]"
 ```
 
-## Quick start
+Python 3.11 or newer is required. Git is optional and is used only for local history metadata.
 
-Initialize a configuration file:
+## Quick start
 
 ```bash
 ctxpack init
+ctxpack scan .
+ctxpack graph .
+ctxpack score . --task "Improve vehicle diagnosis"
+ctxpack build . --task "Improve vehicle diagnosis" --format markdown --mode safe --output context.md
+ctxpack benchmark . --task "Improve vehicle diagnosis"
 ```
 
-Scan a project:
+`ctxpack graph` performs static, best-effort dependency analysis. It does not execute project code or invoke language compilers. Some framework aliases, generated code, conditional imports, and complex module-resolution rules cannot be resolved perfectly.
 
-```bash
-ctxpack scan
-```
+## Supported languages
 
-Analyze Python dependencies:
+| Language | Scanning | Local dependency analysis |
+|---|---:|---:|
+| Python | Yes | AST-based |
+| Dart / Flutter | Yes | import/export/part paths |
+| JavaScript | Yes | relative import/require paths |
+| TypeScript | Yes | relative import/require paths |
+| Java | Yes | import/package path heuristic |
+| C# | Yes | using/namespace path heuristic |
 
-```bash
-ctxpack graph
-```
-
-Score files for a task:
-
-```bash
-ctxpack score --task "Fix authentication bug"
-```
-
-Build a context package:
-
-```bash
-ctxpack build --task "Fix authentication bug" --max-tokens 32000 --format markdown --mode safe
-```
-
-Build XML output and copy it to the clipboard:
-
-```bash
-ctxpack build --task "Fix authentication bug" --max-tokens 32000 --format xml --mode safe --clipboard
-```
-
-Run a benchmark:
-
-```bash
-ctxpack benchmark --task "Fix authentication bug" --max-tokens 32000
-```
-
-See all available commands and options:
-
-```bash
-ctxpack --help
-ctxpack build --help
-ctxpack benchmark --help
-```
+HTML, CSS, SQL, shell scripts, common project configuration, and documentation files can also be included in context packages. Their imports are not treated as language dependency edges.
 
 ## Configuration
 
-Run `ctxpack init` to create `ctxpack.toml`.
-
-Example:
+`ctxpack init` creates `ctxpack.toml`:
 
 ```toml
 [build]
@@ -125,75 +66,31 @@ format = "markdown"
 mode = "safe"
 ```
 
-Command-line options take precedence over configuration values.
+CLI options override configuration values.
 
-## Selection modes
+## Selection and token estimates
 
-- **Safe:** Keeps files according to relevance and token budget without applying aggressive relevance filtering.
-- **Aggressive:** Applies an additional relevance threshold to reduce the selected context.
+Safe mode selects files in relevance order within the configured token budget. Aggressive mode applies an additional relevance threshold. Neither mode modifies project files.
 
-Both modes produce context output; neither modifies your source files.
+Token counts are approximate character-based estimates, not exact counts from a model-specific tokenizer.
 
-## How scoring works
+## Security
 
-The current relevance model combines:
+- Source remains on the local machine; ctxpack has no remote upload step.
+- Environment files, common private-key/certificate formats, credential files, binary files, symlinks, oversized files, and ignored build/dependency directories are excluded.
+- Public project configuration is not categorically excluded. Review generated packages before sharing, especially Firebase, cloud, and deployment configuration.
+- Static dependency analysis does not execute source code.
 
-| Signal | Weight |
-|---|---:|
-| Task relevance | 35% |
-| Dependency relevance | 25% |
-| Git activity | 20% |
-| File type | 10% |
-| Dependency graph centrality | 10% |
-
-These weights are initial heuristics and may change as benchmark results and real-world usage are evaluated.
-
-## Token estimates
-
-The default estimator approximates tokens from character count. Actual token counts vary by model and tokenizer. Treat estimates as budgeting guidance, not exact model-tokenizer measurements.
-
-## Security and privacy
-
-ctxpack is designed to run locally.
-
-- Project source files are not uploaded to a remote service.
-- Python source is parsed statically; it is not executed for dependency analysis.
-- Sensitive files, binary files, symlinks, and oversized files are excluded by the scanner.
-- Git analysis uses history metadata rather than reading historical file contents.
-- Safe mode does not modify project source files.
-
-Review the generated context before sharing it with an external service. See [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md).
 
 ## Development
 
-Run tests:
-
 ```bash
+python -m pip install -e ".[dev]"
 python -m pytest -q
-```
-
-Run lint checks:
-
-```bash
 python -m ruff check src tests
 ```
 
-## Roadmap
-
-The initial release focuses on Python projects and a reliable local CLI workflow. Planned areas include:
-
-- More language analyzers.
-- Improved dependency and relevance analysis.
-- More tokenizer integrations.
-- MCP integration.
-- Expanded benchmarks and documentation.
-
-Roadmap items are plans, not promises for a particular release date.
-
-## Contributing
-
-Contributions, bug reports, and documentation improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
-
 ## License
 
-ctxpack is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
