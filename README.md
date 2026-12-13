@@ -16,7 +16,7 @@ ctxpack scans a project, analyzes supported source-language dependencies, ranks 
 ## Installation
 
 ```bash
-python -m pip install ctxpack-yunushc
+python -m pip install git+https://github.com/yunushc/ctxpack.git
 ```
 
 Or install from source:
