@@ -1,0 +1,19 @@
+# Changelog
+
+Notable changes to ctxpack are documented here.
+
+The project is under active development. This changelog starts with the initial development milestones.
+
+## Unreleased
+
+- Context scanning and sensitive-file exclusions.
+- Python AST dependency analysis.
+- Git history metadata analysis.
+- Task relevance scoring.
+- Token-budget-aware file selection.
+- Safe and aggressive modes.
+- Markdown and XML output.
+- Clipboard integration.
+- TOML configuration.
+- JSON and Markdown benchmark reports.
+- CLI commands and automated tests.
